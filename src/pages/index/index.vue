@@ -6,19 +6,19 @@
     <view class="demo-card">
       <view class="demo-title">Canvas 机能水平演示</view>
       <view class="demo-content">
-<AbilityRing
-  :percent="30"
-  color="#FFA21A"
-  right-text="1机能水平0%-30%"
-  :size="160"
-  :fat-n="2.5"
-  :fat-scale="0.325"
-  :fat-ring-width="8"
-  :fat-dark-alpha="0.18"
-  :fat-steps="300"
-  :fat-cross-angle="Math.PI / 4"
-  :enable-fx="false"
-/>
+        <AbilityRing
+          :percent="30"
+          color="#FFA21A"
+          right-text="1机能水平0%-30%"
+          :size="160"
+          :fat-n="2.5"
+          :fat-scale="0.325"
+          :fat-ring-width="8"
+          :fat-dark-alpha="0.18"
+          :fat-steps="300"
+          :fat-cross-angle="Math.PI / 4"
+          :enable-fx="false"
+        />
       </view>
     </view>
 
@@ -79,7 +79,9 @@
         </view>
         <view class="info-row">
           <text class="info-label">时间：</text>
-          <text class="info-value">{{ selectedSeg.startClock }} - {{ selectedSeg.endClock }}</text>
+          <text class="info-value"
+            >{{ selectedSeg.startClock }} - {{ selectedSeg.endClock }}</text
+          >
         </view>
         <view class="info-row">
           <text class="info-label">持续：</text>
@@ -101,19 +103,19 @@
       <!-- 颜色图例 -->
       <view class="legend">
         <view class="legend-item">
-          <view class="legend-color" style="background: #420080;"></view>
+          <view class="legend-color" style="background: #420080"></view>
           <text class="legend-text">深睡</text>
         </view>
         <view class="legend-item">
-          <view class="legend-color" style="background: #8400FF;"></view>
+          <view class="legend-color" style="background: #8400ff"></view>
           <text class="legend-text">浅睡</text>
         </view>
         <view class="legend-item">
-          <view class="legend-color" style="background: #C1B1F8;"></view>
+          <view class="legend-color" style="background: #c1b1f8"></view>
           <text class="legend-text">快速眼动</text>
         </view>
         <view class="legend-item">
-          <view class="legend-color" style="background: #DDEFF7;"></view>
+          <view class="legend-color" style="background: #ddeff7"></view>
           <text class="legend-text">清醒</text>
         </view>
       </view>
@@ -137,135 +139,133 @@
     <view class="rating-card">
       <view class="rating-card-child">
         <RatingTest
-					left-title="历史心率区间2-3"
-					right-title="今日心率区间2-3"
-          :history-value="8*60 + 48"
-          :today-value="7*60 + 48"
-					value-type="duration"
-					unit="H"
-					footer-text="心率区间2–3（80–120）"
+          left-title="历史心率区间2-3"
+          right-title="今日心率区间2-3"
+          :history-value="8 * 60 + 48"
+          :today-value="7 * 60 + 48"
+          value-type="duration"
+          unit="H"
+          footer-text="心率区间2–3（80–120）"
         />
       </view>
       <view class="rating-card-child">
         <RatingTest
-					left-title="历史心率区间4-5"
-					right-title="今日心率区间4-5"
-          :history-value="(3*60 + 28)"
-          :today-value="(3*60 + 48)"
-					value-type="duration"
-					unit="H"
-					footer-text="心率区间2–3（120–160）"
+          left-title="历史心率区间4-5"
+          right-title="今日心率区间4-5"
+          :history-value="3 * 60 + 28"
+          :today-value="3 * 60 + 48"
+          value-type="duration"
+          unit="H"
+          footer-text="心率区间2–3（120–160）"
         />
       </view>
-			<view class="rating-card-child">
-				<RatingTest
-					left-title="历史运动持续时间"
-					right-title="今日运动持续时间"
-					:history-value="3*60 + 48"
-					:today-value="3*60 + 28"
-					value-type="duration"
-					unit="H"
-				>
-					<!-- <template #icon>
+      <view class="rating-card-child">
+        <RatingTest
+          left-title="历史运动持续时间"
+          right-title="今日运动持续时间"
+          :history-value="3 * 60 + 48"
+          :today-value="3 * 60 + 28"
+          value-type="duration"
+          unit="H"
+        >
+          <!-- <template #icon>
 						<image src="/static/icon_sport.png" style="width:40rpx;height:40rpx;" />
 					</template> -->
-				</RatingTest>
-			</view>
-			<view class="rating-card-child">
-				<RatingTest
-					left-title="历史平均步数"
-					right-title="今日平均步数"
-					:history-value="3181"
-					:today-value="5173"
-					value-type="number"
-					unit="步"
-					footer-text=""
-				>
-					<!-- <template #icon>
+        </RatingTest>
+      </view>
+      <view class="rating-card-child">
+        <RatingTest
+          left-title="历史平均步数"
+          right-title="今日平均步数"
+          :history-value="3181"
+          :today-value="5173"
+          value-type="number"
+          unit="步"
+          footer-text=""
+        >
+          <!-- <template #icon>
 						<image src="/static/icon_walk.png" style="width:40rpx;height:40rpx;" />
 					</template> -->
-				</RatingTest>
-			</view>
+        </RatingTest>
+      </view>
     </view>
-	<view class="app-container">
-    <barChart
-      title="运动表现"
-      type="single"
-      :colors="['#2491FF']"
-      :chartData="singleData"
-      :highlight="{
-        barColor: '#4DA6FF'
-      }"
-    />
+    <view class="app-container">
+      <barChart
+        title="运动表现"
+        type="single"
+        :colors="['#2491FF']"
+        :chartData="singleData"
+        :highlight="{
+          barColor: '#4DA6FF',
+        }"
+      />
 
-    <barChart
-      title="心率区间2-3"
-      type="stacked"
-      :colors="['#2491FF', '#76C829']"
-      :legend="['区间2', '区间3']"
-      :chartData="stackedData"
-      :highlight="{
-        barColors: ['#4DA6FF', '#8FE045']
-      }"
-    />
+      <barChart
+        title="心率区间2-3"
+        type="stacked"
+        :colors="['#2491FF', '#76C829']"
+        :legend="['区间2', '区间3']"
+        :chartData="stackedData"
+        :highlight="{
+          barColors: ['#4DA6FF', '#8FE045'],
+        }"
+      />
 
-		<barChart
-			title="消耗卡路里"
-			type="single"
-			:colors="['#FF9800']"
-			:chartData="calorieData"
-			:showAverage="true"
-			:highlight="{
-				barColor: '#FFB74D'
-			}"
-		/>
-  </view>
-
-
+      <barChart
+        title="消耗卡路里"
+        type="single"
+        :colors="['#FF9800']"
+        :chartData="calorieData"
+        :showAverage="true"
+        :highlight="{
+          barColor: '#FFB74D',
+        }"
+      />
+    </view>
   </view>
 </template>
 
 <script setup>
-import { ref } from 'vue';
-import AbilityRing from '@/components/circular-progress/circular-progress.vue';
-import RingProgress from '@/components/echarts-ring/ring-progress.vue';
-import RatingTest from '../../components/rating-test/rating-test.vue';
-import SleepTimeline from '../../components/sleep-timeline/sleep-timeline.vue';
-import SleepTimeline2 from '../../components/sleep-timeline2/sleep- timeline2.vue';
-import barChart from '../../components/bar-chart/bar-chart.vue';
+import { ref } from "vue";
+import AbilityRing from "@/components/circular-progress/circular-progress.vue";
+import RingProgress from "@/components/echarts-ring/ring-progress.vue";
+import RatingTest from "../../components/rating-test/rating-test.vue";
+import SleepTimeline from "../../components/sleep-timeline/sleep-timeline.vue";
+import SleepTimeline2 from "../../components/sleep-timeline2/sleep- timeline2.vue";
+import barChart from "../../components/bar-chart/bar-chart.vue";
 
 // 响应式数据
 // === 模拟数据 1: 运动表现 ===
 const singleData = ref([
-  { date: '9/12', status: 'pending', values: [0.0] },
-  { date: '9/13', status: 'done',    values: [5.5] },
-  { date: '9/14', status: 'pending', values: [0.0] },
-  { date: '9/15', status: 'pending', values: [2.5] },
-  { date: '9/16', status: 'done',    values: [5.5] },
-  { date: '昨天',  status: 'done',    values: [2.5] },
-  { date: '今天',  status: 'done',    values: [5.5] }
+  { date: "9/12", status: "pending", values: [0.0] },
+  { date: "9/13", status: "done", values: [5.5] },
+  { date: "9/14", status: "pending", values: [0.0] },
+  { date: "9/15", status: "pending", values: [2.5] },
+  { date: "9/16", status: "done", values: [5.5] },
+  { date: "昨天", status: "done", values: [2.5] },
+  { date: "今天", status: "done", values: [5.5] },
 ]);
 const calorieData = ref([
-	{ date: '9/12', status: 'pending', values: [0.0] },
-  { date: '9/13', status: 'done',    values: [2333] },
-  { date: '9/14', status: 'pending', values: [6778] },
-  { date: '9/15', status: 'pending', values: [0.0] },
-  { date: '9/16', status: 'done',    values: [333] },
-  { date: '昨天',  status: 'done',    values: [222] },
-  { date: '今天',  status: 'done',    values: [0] }
-])
+  { date: "9/12", status: "pending", values: [0.0] },
+  { date: "9/13", status: "done", values: [2333] },
+  { date: "9/14", status: "pending", values: [6778] },
+  { date: "9/15", status: "pending", values: [0.0] },
+  { date: "9/16", status: "done", values: [333] },
+  { date: "昨天", status: "done", values: [222] },
+  { date: "今天", status: "done", values: [0] },
+]);
 
 // === 模拟数据 2: 心率区间 ===
 // status: 控制底部是对勾还是灰点
 // values: [蓝色部分值, 绿色部分值]
 const stackedData = ref([
-  { date: '9/12', status: 'pending', values: [0.0, 0.0] },
-  { date: '9/13', status: 'done',    values: [3.0, 2.2] }, // 总和 5.2
-  { date: '9/14', status: 'pending', values: [0.0, 0.0] },
-  { date: '9/15', status: 'pending', values: [2.3, 2.5] }, // 总和 4.8
-  { date: '9/16', status: 'done',    values: [3.0, 2.2] }, // 总和 5.2
-  { date: '昨天',  status: 'done',    values: [2.0, 2.8] }, // 总和 4.8
-  { date: '今天',  status: 'done',    values: [3.0, 2.5] }  // 总和 5.5
+  { date: "9/12", status: "pending", values: [0.0, 0.0] },
+  { date: "9/13", status: "done", values: [3.0, 2.2] }, // 总和 5.2
+  { date: "9/14", status: "pending", values: [0.0, 0.0] },
+  { date: "9/15", status: "pending", values: [2.3, 2.5] }, // 总和 4.8
+  { date: "9/16", status: "done", values: [3.0, 2.2] }, // 总和 5.2
+  { date: "昨天", status: "done", values: [2.0, 2.8] }, // 总和 4.8
+  { date: "今天", status: "done", values: [3.0, 2.5] }, // 总和 5.5
 ]);
 const startClock = ref("00:20");
 const segments = ref([
@@ -289,7 +289,7 @@ const segments = ref([
   { start: 780, end: 810, stage: "light" },
   { start: 810, end: 860, stage: "deep" },
   { start: 860, end: 910, stage: "light" },
-  { start: 910, end: 980, stage: "rem" }
+  { start: 910, end: 980, stage: "rem" },
 ]);
 const selectedSeg = ref(null);
 
@@ -298,20 +298,21 @@ function onSegChange(e) {
   console.log("选中睡眠段:", e);
   selectedSeg.value = {
     ...e,
-    duration: e.seg.end - e.seg.start
+    duration: e.seg.end - e.seg.start,
   };
 }
 </script>
 
 <style scoped lang="scss">
-	/* 简单的页面背景，模拟深色模式 */
+/* 简单的页面背景，模拟深色模式 */
 .app-container {
   background-color: #000;
   min-height: 100vh;
   padding: 20px;
   font-family: sans-serif;
-	width: 100%;
+  width: 100%;
 }
+
 .page {
   min-height: 100vh;
   display: flex;
@@ -429,7 +430,7 @@ function onSegChange(e) {
   font-size: 34rpx;
   font-weight: 600;
   margin-bottom: 32rpx;
-  color: #FFFFFF;
+  color: #ffffff;
   text-align: center;
 }
 
@@ -458,6 +459,7 @@ function onSegChange(e) {
   color: rgba(255, 255, 255, 0.8);
   text-align: center;
 }
+
 .rating-card {
   width: 100%;
   max-width: 680rpx;
@@ -468,10 +470,8 @@ function onSegChange(e) {
   box-sizing: border-box;
   margin-bottom: 48rpx;
 
-	.rating-card-child {
-  	margin-bottom: 24rpx;
-	}
+  .rating-card-child {
+    margin-bottom: 24rpx;
+  }
 }
-
-
 </style>
