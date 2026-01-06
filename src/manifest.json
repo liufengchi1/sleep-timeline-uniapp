@@ -1,0 +1,19 @@
+{
+  "name": "睡眠时间线",
+  "appid": "",
+  "description": "睡眠时间线组件演示",
+  "versionName": "1.0.0",
+  "versionCode": "100",
+  "transformPx": false,
+  "mp-weixin": {
+    "appid": "",
+    "setting": {
+      "urlCheck": false,
+      "es6": true,
+      "enhance": true,
+      "postcss": true,
+      "minified": true
+    },
+    "usingComponents": true
+  }
+}
