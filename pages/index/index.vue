@@ -120,7 +120,6 @@
         </view>
       </view>
     </view>
-
     <!-- 睡眠分布 (原版 SleepTimeline) -->
     <view class="card">
       <!-- 卡片标题 -->
@@ -222,20 +221,79 @@
         }"
       />
     </view>
+    <view class="card">
+      <view class="title">睡眠分析</view>
+      
+      <SleepTimeline3
+        v-if="screenWidth > 0"
+        :baseStartTime="startClock"
+        :sleepSegments="segments"
+        :width="screenWidth - 32"
+        :height="250"
+        :colors="{ 
+          }"
+        @onSegmentClick="handleSegmentClick"
+      />
+      
+      <view style="margin-top: 20px; color: #666; font-size: 12px; text-align: center;">
+        点击上方色块体验交互
+      </view>
+  </view>
+
+  <view class="container1">
+    <view class="page-title">数据看板</view>
+      <pressureCard
+        :currentData="fridayData"
+        :baselineData="normalData"
+        :segmentColors="{
+          low: '0, 122, 255',
+          mid: '255, 149, 0',
+          high: '255, 59, 48'
+        }"
+      />
+  </view>
   </view>
 </template>
 
 <script setup>
-import { ref } from "vue";
+import { ref, onMounted } from "vue";
 import AbilityRing from "@/components/circular-progress/circular-progress.vue";
 import RingProgress from "@/components/echarts-ring/ring-progress.vue";
 import RatingTest from "../../components/rating-test/rating-test.vue";
 import SleepTimeline from "../../components/sleep-timeline/sleep-timeline.vue";
 import SleepTimeline2 from "../../components/sleep-timeline2/sleep- timeline2.vue";
 import barChart from "../../components/bar-chart/bar-chart.vue";
+import SleepTimeline3 from "../../components/sleep-timeline3/sleep-timeline3.vue";
+import pressureCard from "../../components/pressureCard/pressureCard.vue";
+
+// 1. 定义周五（当前）数据
+const fridayData = ref({
+  title: "周五压力",
+  overallPercent: 79,
+  segments: {
+    low: { percent: 70, durationMin: 450 },
+    mid: { percent: 20, durationMin: 90 },
+    high: { percent: 10, durationMin: 10 }
+  }
+});
+
+// 2. 定义常态数据
+const normalData = ref({
+  title: "常态周五",
+  overallPercent: 79,
+  segments: {
+    low: { percent: 50, durationMin: 360 },
+    mid: { percent: 30, durationMin: 180 },
+    high: { percent: 20, durationMin: 60 }
+  }
+});
+
+const currentActive = ref('mid');
+
+// --- 状态定义 ---
+const screenWidth = ref(0);
 
 // 响应式数据
-// === 模拟数据 1: 运动表现 ===
 const singleData = ref([
   { date: "9/12", status: "pending", values: [0.0] },
   { date: "9/13", status: "done", values: [5.5] },
@@ -243,8 +301,9 @@ const singleData = ref([
   { date: "9/15", status: "pending", values: [2.5] },
   { date: "9/16", status: "done", values: [5.5] },
   { date: "昨天", status: "done", values: [2.5] },
-  { date: "今天", status: "done", values: [5.5] },
+  { date: "今天", status: "done", values: [5.5] }
 ]);
+
 const calorieData = ref([
   { date: "9/12", status: "pending", values: [0.0] },
   { date: "9/13", status: "done", values: [2333] },
@@ -252,54 +311,51 @@ const calorieData = ref([
   { date: "9/15", status: "pending", values: [0.0] },
   { date: "9/16", status: "done", values: [333] },
   { date: "昨天", status: "done", values: [222] },
-  { date: "今天", status: "done", values: [0] },
+  { date: "今天", status: "done", values: [0] }
 ]);
 
-// === 模拟数据 2: 心率区间 ===
-// status: 控制底部是对勾还是灰点
-// values: [蓝色部分值, 绿色部分值]
 const stackedData = ref([
   { date: "9/12", status: "pending", values: [0.0, 0.0] },
-  { date: "9/13", status: "done", values: [3.0, 2.2] }, // 总和 5.2
+  { date: "9/13", status: "done", values: [3.0, 2.2] },
   { date: "9/14", status: "pending", values: [0.0, 0.0] },
-  { date: "9/15", status: "pending", values: [2.3, 2.5] }, // 总和 4.8
-  { date: "9/16", status: "done", values: [3.0, 2.2] }, // 总和 5.2
-  { date: "昨天", status: "done", values: [2.0, 2.8] }, // 总和 4.8
-  { date: "今天", status: "done", values: [3.0, 2.5] }, // 总和 5.5
+  { date: "9/15", status: "pending", values: [2.3, 2.5] },
+  { date: "9/16", status: "done", values: [3.0, 2.2] },
+  { date: "昨天", status: "done", values: [2.0, 2.8] },
+  { date: "今天", status: "done", values: [3.0, 2.5] }
 ]);
+
 const startClock = ref("00:20");
 const segments = ref([
   { start: 0, end: 25, stage: "light" },
   { start: 25, end: 70, stage: "deep" },
   { start: 70, end: 120, stage: "light" },
   { start: 120, end: 180, stage: "rem" },
-  { start: 180, end: 210, stage: "light" },
-  { start: 210, end: 260, stage: "deep" },
-  { start: 260, end: 310, stage: "light" },
-  { start: 310, end: 380, stage: "rem" },
-  { start: 380, end: 400, stage: "wake" },
-  { start: 400, end: 420, stage: "light" },
-  { start: 420, end: 480, stage: "rem" },
-  { start: 480, end: 510, stage: "light" },
-  { start: 510, end: 560, stage: "deep" },
-  { start: 560, end: 610, stage: "light" },
-  { start: 610, end: 680, stage: "rem" },
-  { start: 680, end: 720, stage: "light" },
-  { start: 720, end: 780, stage: "rem" },
-  { start: 780, end: 810, stage: "light" },
-  { start: 810, end: 860, stage: "deep" },
-  { start: 860, end: 910, stage: "light" },
-  { start: 910, end: 980, stage: "rem" },
+  { start: 180, end: 200, stage: "wake" }
 ]);
 const selectedSeg = ref(null);
 
 // 方法
 function onSegChange(e) {
+  console.log("用户点击了：", e.segment);
+  console.log("当前段占比：", e.currentPercent);
+  currentActive.value = e.segment;
+}
+
+function onSleepTimelineChange(e) {
   console.log("选中睡眠段:", e);
   selectedSeg.value = {
     ...e,
-    duration: e.seg.end - e.seg.start,
+    duration: e.seg.end - e.seg.start
   };
+}
+
+onMounted(() => {
+  const sys = uni.getSystemInfoSync();
+  screenWidth.value = sys.windowWidth;
+});
+
+function handleSegmentClick(data) {
+  console.log("父组件接收到点击：", data);
 }
 </script>
 
@@ -473,5 +529,21 @@ function onSegChange(e) {
   .rating-card-child {
     margin-bottom: 24rpx;
   }
+}
+
+.container1 {
+  padding: 20rpx;
+  background-color: #000; /* 模拟深色背景环境 */
+  min-height: 100vh;
+}
+.page-title {
+  color: #fff;
+  margin-bottom: 30rpx;
+  font-size: 32rpx;
+}
+.debug-info {
+  margin-top: 30rpx;
+  color: #8e8e93;
+  font-size: 24rpx;
 }
 </style>

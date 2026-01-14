@@ -44,7 +44,7 @@
       </view>
     </view>
 
-    <view class="dash"></view>
+    <view class="dash"  v-if="footerText"></view>
 
     <view v-if="footerText" class="footer muted">
       {{ footerText }}

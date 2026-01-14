@@ -172,38 +172,7 @@ async function initCanvas() {
   });
 }
 
-/**
- * 播放入场动画
- * 使用缓动函数从左到右逐渐展开时间线
- */
-function playIn() {
-  // 如果不需要自动播放，直接显示完整时间线
-  if (!props.autoplay) {
-    _progress.value = 1;
-    render(1);
-    return;
-  }
 
-  const duration = 650;  // 动画时长 650ms
-  const start = Date.now();
-
-  // 动画帧函数
-  const tick = () => {
-    const t = Date.now() - start;
-    const p = Math.min(1, t / duration);  // 计算进度 0~1
-    const eased = easeOutCubic(p);        // 应用缓动函数
-    _progress.value = eased;
-    render(eased);                        // 根据进度渲染
-
-    // 如果动画未完成，继续下一帧
-    if (p < 1) {
-      _raf.value = setTimeout(tick, 16);  // 约 60fps
-    }
-  };
-
-  clearTimeout(_raf.value);
-  tick();
-}
 
 /**
  * 触摸开始：标记触摸状态并检测点击的睡眠段
@@ -385,9 +354,29 @@ function render(progress = 1) {
   }
 
   // ========== 第3步：绘制选中指示 ==========
-  // 动态计算网格间隔,确保显示约5-6条网格线
-  const targetGridCount = 5; // 目标网格线数量
-  const gridInterval = Math.ceil(totalMinutes / targetGridCount / 60) * 60; // 向上取整到最近的60分钟倍数
+  // 智能计算网格间隔，根据总时长动态调整
+  // 间隔选项（分钟）：30, 60, 120, 180, 240
+  const intervalOptions = [30, 60, 120, 180, 240];
+
+  // 找到最合适的间隔：确保网格线数量在 3-6 条之间
+  let gridInterval = 60; // 默认 1 小时
+  for (const interval of intervalOptions) {
+    const estimatedCount = Math.ceil(totalMinutes / interval);
+    if (estimatedCount >= 3 && estimatedCount <= 6) {
+      gridInterval = interval;
+      break;
+    }
+  }
+
+  // 如果所有间隔都不合适，使用最小间隔（30分钟）或最大间隔（240分钟）
+  const finalGridCount = Math.ceil(totalMinutes / gridInterval);
+  if (finalGridCount < 3) {
+    gridInterval = Math.max(30, Math.floor(totalMinutes / 3));
+  } else if (finalGridCount > 6) {
+    gridInterval = Math.ceil(totalMinutes / 6);
+    // 向上取整到 30 的倍数
+    gridInterval = Math.ceil(gridInterval / 30) * 30;
+  }
 
   const [startHH, startMM] = props.startClock.split(":").map(n => parseInt(n, 10));
   const startTotalMinutes = startHH * 60 + startMM;
@@ -507,7 +496,6 @@ watch(() => props.startClock, () => {
 onMounted(() => {
   setTimeout(async () => {
     await initCanvas();
-    playIn();
   }, 0);
 });
 </script>

@@ -1,0 +1,38 @@
+{
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "style": {
+        "navigationBarTitleText": "睡眠时间线"
+      }
+    },
+    {
+      "path": "pages/pratice/index",
+      "style": {
+        "navigationBarTitleText": "个人练习canvas"
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "睡眠时间线",
+    "navigationBarBackgroundColor": "#ffffff",
+    "backgroundColor": "#f6f7fb"
+  },
+    "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#420080",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "睡眠"
+      },
+      {
+        "pagePath": "pages/pratice/index",
+        "text": "个人练习"
+      }
+    ]
+  }
+}
